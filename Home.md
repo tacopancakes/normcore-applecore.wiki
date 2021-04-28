@@ -1,8 +1,8 @@
 # Uzt!!
 ## Basic template code for Normcore v2
 
-* bool + SetActive
-* snippits
+* [[Bool + SetActive|Bool]]
+* [[Snippits|Snippits]]
 * external: [Dictionary](https://gist.github.com/d12/f577bb50b0fdeeb17084819c78fe5c43)
 * external: [Binder plugin](https://github.com/chetu3319/Normcore-ParameterBinder)
 * Main note and practice. when building out a more heady Component that has a lot of logic, you might as well just begin with all data that is gonna be synced or rather that holds state, into a simple class or struct.
