@@ -3,8 +3,8 @@
 
 * bool + SetActive
 * snippits
-* external: dictionary
-* external: binder plugin
+* external: [Dictionary](https://gist.github.com/d12/f577bb50b0fdeeb17084819c78fe5c43)
+* external: [Binder plugin](https://github.com/chetu3319/Normcore-ParameterBinder)
 * Main note and practice. when building out a more heady Component that has a lot of logic, you might as well just begin with all data that is gonna be synced or rather that holds state, into a simple class or struct.
 
 Reasoning, for two, you don't have to go scrambling to find what might be data needed to sync. Two to de larger resync's for clients joining you have to retain a local copy of data AND the model anyway.
