@@ -3,6 +3,9 @@ This handles two uses of bool. One it sets a bool over the network and with that
 
 There's also a basic editorUI button that uses the bool value gggg to send its results to SetHasSwappedActiveState(val)
 
+
+
+
 ```csharp
   namespace Narf
   {
@@ -118,5 +121,60 @@ There's also a basic editorUI button that uses the bool value gggg to send its r
   #endif
 
   }
+
+```
+
+
+## Controller without stuff
+
+```csharp
+
+
+  using Normal.Realtime;
+
+
+
+  public class TestSetActiveSync : RealtimeComponent< TestSetActiveSyncModel >
+  {
+
+
+      public GameObject testThing;
+
+      public bool hasSwappedActiveState;
+
+
+      protected override void OnRealtimeModelReplaced(TestSetActiveSyncModel previousModel, TestSetActiveSyncModel currentModel) {
+          if (previousModel != null) {
+              previousModel.hasSwappedActiveStateDidChange -= HasSwappedActiveStateDidChange;
+          }
+
+          if (currentModel != null) {
+              if (currentModel.isFreshModel)
+                  currentModel.hasSwappedActiveState = hasSwappedActiveState;
+
+              UpdateHasSwappedActiveState();
+              currentModel.hasSwappedActiveStateDidChange += HasSwappedActiveStateDidChange;
+          }
+      }
+
+      private void HasSwappedActiveStateDidChange(TestSetActiveSyncModel model, bool value) {
+          UpdateHasSwappedActiveState();
+      }
+
+      // Cram everything logics here
+      private void UpdateHasSwappedActiveState() {
+          hasSwappedActiveState = model.hasSwappedActiveState;
+          testThing.SetActive(model.hasSwappedActiveState);
+          if (testThing.activeSelf)
+          {
+              testThing.GetComponent<RealtimeView>().RequestOwnership();
+              testThing.GetComponent<RealtimeTransform>().RequestOwnership();
+          }
+      }
+
+      public void SetHasSwappedActiveState(bool val) {
+          model.hasSwappedActiveState = val;
+      }
+
 
 ```
