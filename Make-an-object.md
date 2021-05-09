@@ -5,10 +5,8 @@ using System.Collections.Generic;
 using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
-//using UnityEditorInternal;
 #endif
 using Normal.Realtime;
-// using Normal.Realtime.Serialization;
 
 
 namespace Narf
@@ -26,9 +24,6 @@ public class MakeClones : MonoBehaviour
     void Start(){}
 
     void Update(){}
-
-    public void Rebuild(){}
-
 
     public void BuildClone(){
         Vector3 pos = transform.position;
@@ -63,10 +58,6 @@ public class MakeClonesEditor : Editor
         DrawDefaultInspector();
         
 		MakeClones pick = (MakeClones)target;
-
-		// if (GUILayout.Button("Rebuild")) {
-        //    pick.Rebuild();
-        // }
 				
 		if (GUILayout.Button("BuildClone", GUILayout.Height(40))) {
             pick.BuildClone();
