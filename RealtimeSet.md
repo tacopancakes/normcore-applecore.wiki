@@ -16,6 +16,11 @@ public class SingleItemModel
 
 ```csharp
 
+using Normal.Realtime;
+using Normal.Realtime.Serialization;
+
+...
+
 [RealtimeModel]
 public class ItemsBoxesModel
 {   
