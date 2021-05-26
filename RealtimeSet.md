@@ -1,3 +1,6 @@
+(Model types)[https://github.com/tacopancakes/normcore-applecore/wiki/Model-types]
+This below will not work as gameObject is not a primitive
+
 ### Single model
 
 ```csharp
