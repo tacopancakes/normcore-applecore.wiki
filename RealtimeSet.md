@@ -1,0 +1,27 @@
+### Single model
+
+```csharp
+
+[RealtimeModel]
+public class SingleItemModel
+{   
+    [RealtimeProperty(1,true)]
+    private GameObject _item;
+
+}
+
+```
+
+### Array List Model
+
+```csharp
+
+[RealtimeModel]
+public class ItemsBoxesModel
+{   
+    [RealtimeProperty(1,true)]
+    private RealtimeSet<SingleItemModel> _currentItemBox;
+    
+}
+
+```
