@@ -33,3 +33,9 @@ public class ItemsBoxesModel
 }
 
 ```
+
+This will also not work, it compiles to a getter only
+```
+[RealtimeProperty(1,true)]
+private CustomModel _modelItem;
+```
